@@ -8,43 +8,70 @@
 <style>
 @font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{--fundo:#f1f9f7;--carta:#fff;--linha:#c9e2dd;--borda:#7fb8b0;--tinta:#17424f;--fraco:#456a74;--teal:#0b756c;--coral:#c93a28}
+:root{--fundo:#e6f6f3;--carta:#fff;--linha:#c9e2dd;--borda:#7fb8b0;--tinta:#17424f;--fraco:#456a74;--teal:#0b756c;--coral:#c93a28;--sol:#ffd66b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--fundo);color:var(--tinta);font-family:Texto,"Segoe UI",sans-serif;padding:40px 16px 120px}
-main{width:100%;max-width:440px;margin:0 auto;text-align:center}
-.logo{width:96px;height:96px;margin:0 auto 14px;display:block}
-.dupla{width:100%;max-width:340px;border-radius:18px;border:2px solid var(--borda);display:block;margin:0 auto 18px}
-h1{font-family:Titulo,"Segoe UI",sans-serif;font-size:34px;margin:0 0 6px}
-p.bio{margin:0 0 26px;color:var(--fraco);font-size:16px;line-height:1.45}
-.links{display:flex;flex-direction:column;gap:12px}
-a.bt,button.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 18px;border-radius:14px;background:var(--carta);border:2px solid var(--borda);color:var(--tinta);text-decoration:none;font:inherit;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--borda);cursor:pointer}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#cdeee8 0%,var(--fundo) 40%,#f7fbfa 100%);color:var(--tinta);font-family:Texto,"Segoe UI",sans-serif;overflow-x:hidden}
+.bolha{position:fixed;border-radius:50%;opacity:.35;z-index:0;pointer-events:none;animation:flutua 14s ease-in-out infinite}
+.b1{width:220px;height:220px;background:var(--sol);left:-60px;top:10%}
+.b2{width:140px;height:140px;background:#9ad7cc;right:-40px;top:45%;animation-delay:-5s}
+.b3{width:90px;height:90px;background:#f4a58f;left:20%;bottom:8%;animation-delay:-9s}
+@keyframes flutua{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-30px) translateX(14px)}}
+main{position:relative;z-index:1;width:100%;max-width:460px;margin:0 auto;padding:36px 16px 120px;text-align:center}
+.topo{position:relative;height:auto;padding-top:8px}
+.logo{width:88px;height:88px;margin:0 auto 6px;display:block}
+h1{font-family:Titulo,"Segoe UI",sans-serif;font-size:38px;margin:0 0 6px;letter-spacing:.5px}
+p.bio{margin:0 0 18px;color:var(--fraco);font-size:16px;line-height:1.45}
+.palco{position:relative;margin:0 auto 10px;width:100%;max-width:340px;height:270px}
+.palco img{position:absolute;left:0;right:0;bottom:0;margin:auto;width:100%;max-width:340px;will-change:transform;filter:drop-shadow(0 10px 14px rgba(23,66,79,.18))}
+.par{transition:transform .08s linear}
+.sombra{position:absolute;left:10%;right:10%;bottom:-8px;height:18px;border-radius:50%;background:rgba(23,66,79,.18);filter:blur(4px)}
+.links{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+a.bt,button.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 18px;border-radius:14px;background:var(--carta);border:2px solid var(--borda);color:var(--tinta);text-decoration:none;font:inherit;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--borda);cursor:pointer;transition:transform .15s,box-shadow .15s}
+a.bt:hover,button.bt:hover{transform:translateY(-2px)}
 a.bt:active,button.bt:active{transform:translateY(2px);box-shadow:none}
 .destaque{background:var(--coral)!important;border-color:var(--tinta)!important;color:#fff!important;box-shadow:0 3px 0 var(--tinta)!important}
-section{margin-top:34px;background:var(--carta);border:2px solid var(--linha);border-radius:16px;padding:20px;text-align:left}
-section h2{font-family:Titulo,"Segoe UI",sans-serif;font-size:22px;margin:0 0 6px;text-align:center}
-section p.sub{margin:0 0 14px;color:var(--fraco);font-size:14px;text-align:center}
+section{margin-top:30px;background:rgba(255,255,255,.94);border:2px solid var(--linha);border-radius:18px;padding:22px 20px;text-align:left;box-shadow:0 10px 30px rgba(23,66,79,.08);opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+section.visto{opacity:1;transform:none}
+section h2{font-family:Titulo,"Segoe UI",sans-serif;font-size:23px;margin:0 0 6px;text-align:center}
+section p.sub{margin:0 0 14px;color:var(--fraco);font-size:14px;text-align:center;line-height:1.4}
 label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fraco);line-height:1.4;margin:10px 0}
 label.ck input{margin-top:3px;flex:none}
-input[type=email]{width:100%;padding:13px;border-radius:10px;border:2px solid var(--linha);font:inherit;font-size:16px;color:var(--tinta)}
+input[type=email]{width:100%;padding:13px;border-radius:10px;border:2px solid var(--linha);font:inherit;font-size:16px;color:var(--tinta);margin-bottom:6px}
 .msg{min-height:20px;font-size:14px;margin:10px 0 0;text-align:center}
-.pergunta{font-weight:700;margin:12px 0 8px;text-align:center}
+.pergunta{font-weight:700;margin:6px 0 12px;text-align:center;font-size:16px;line-height:1.35}
+.barra{height:8px;border-radius:6px;background:var(--linha);overflow:hidden;margin-bottom:12px}
+.barra div{height:100%;background:var(--teal);width:0;transition:width .4s}
 .opcoes{display:flex;flex-direction:column;gap:8px}
-.opcoes button{padding:12px;border-radius:10px;border:2px solid var(--linha);background:#fff;font:inherit;font-size:15px;color:var(--tinta);cursor:pointer}
-.opcoes button:hover{border-color:var(--teal)}
+.opcoes button{padding:12px;border-radius:10px;border:2px solid var(--linha);background:#fff;font:inherit;font-size:15px;color:var(--tinta);cursor:pointer;transition:border-color .15s,transform .15s}
+.opcoes button:hover{border-color:var(--teal);transform:translateX(4px)}
 .resultado{text-align:center}
-.resultado strong{font-family:Titulo,"Segoe UI",sans-serif;font-size:26px;color:var(--coral)}
-small.aviso{display:block;color:var(--fraco);font-size:12px;margin-top:10px;text-align:center}
-#anuncio{position:fixed;right:12px;bottom:12px;width:240px;background:#fff;border:2px solid var(--borda);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 4px 14px rgba(23,66,79,.15)}
+.resultado strong{font-family:Titulo,"Segoe UI",sans-serif;font-size:28px;color:var(--coral);display:block;margin:6px 0}
+.resultado p{line-height:1.45}
+.acoes{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qr{display:block;width:170px;height:170px;margin:12px auto 6px;background:#fff;padding:6px;border-radius:12px;border:2px solid var(--linha)}
+small.aviso{display:block;color:var(--fraco);font-size:12px;margin-top:10px;text-align:center;line-height:1.4}
+details summary{cursor:pointer;color:var(--fraco);font-size:13px;text-align:center;margin-top:12px}
+#anuncio{position:fixed;right:12px;bottom:12px;width:230px;z-index:5;background:#fff;border:2px solid var(--borda);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 4px 14px rgba(23,66,79,.15)}
 #anuncio button{position:absolute;top:4px;right:6px;background:none;border:0;font-size:16px;cursor:pointer;color:var(--fraco)}
 #anuncio .espaco{color:var(--fraco);padding-right:14px}
 footer{margin-top:30px;color:var(--fraco);font-size:13px}
+@media (prefers-reduced-motion:reduce){.bolha{animation:none}section{transition:none;opacity:1;transform:none}.par{transition:none}}
 </style>
 </head>
 <body>
+<div class="bolha b1"></div><div class="bolha b2"></div><div class="bolha b3"></div>
 <main>
-  <img class="logo" src="logo.svg" alt="Duo Workspace">
-  <h1>Duo Workspace</h1>
-  <p class="bio">Histórias animadas de comédia com suspense.</p>
+  <header class="topo">
+    <img class="logo" src="logo.svg" alt="Duo Workspace">
+    <h1>Duo Workspace</h1>
+    <p class="bio">Histórias animadas de comédia com suspense.</p>
+    <div class="palco">
+      <img class="par" data-vel="0.12" src="dupla.webp" alt="Cody e May, os personagens da Duo Workspace">
+      <div class="sombra"></div>
+    </div>
+  </header>
+
   <div class="links">
     <a class="bt destaque" href="https://www.youtube.com/@duoworkspace" target="_blank" rel="noopener">▶ Assistir no YouTube</a>
     <a class="bt" href="https://www.tiktok.com/@duoworkspace" target="_blank" rel="noopener">TikTok · @duoworkspace</a>
@@ -52,7 +79,7 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
     <a class="bt" href="https://www.facebook.com/profile.php?id=61597635852006" target="_blank" rel="noopener">Facebook · Duo Workspace</a>
   </div>
 
-  <section>
+  <section class="revela">
     <h2>Quer saber quando sai parte nova?</h2>
     <p class="sub">Só avisamos quando tiver episódio novo. Sem spam.</p>
     <form id="form">
@@ -63,7 +90,8 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
     </form>
     <p class="msg" id="msg"></p>
     <small class="aviso">Usamos seu e-mail só para esse aviso. Seus dados não são vendidos nem compartilhados.</small>
-    <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--fraco);font-size:13px;text-align:center">Quero cancelar o aviso</summary>
+    <details>
+      <summary>Quero cancelar o aviso</summary>
       <form id="form-cancelar" style="margin-top:10px">
         <input type="email" id="email-cancelar" placeholder="seu@email.com" required autocomplete="email">
         <button class="bt" type="submit" style="margin-top:8px">Cancelar aviso</button>
@@ -72,10 +100,18 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
     </details>
   </section>
 
-  <section id="quiz">
+  <section id="quiz" class="revela">
     <h2>Qual personagem é você?</h2>
-    <p class="sub">Cinco perguntas. O resultado fica salvo neste aparelho.</p>
+    <p class="sub">Cinco perguntas sorteadas entre doze. Cada vez que você faz, muda um pouco.</p>
     <div id="quiz-corpo"></div>
+  </section>
+
+  <section id="apoio" class="revela">
+    <h2>Apoie o projeto</h2>
+    <p class="sub">Se você curte as histórias, pode ajudar a manter os vídeos saindo. É opcional e não libera nada a mais.</p>
+    <a class="bt" id="btn-apoio" href="https://link.mercadopago.com.br/duoworkspace" target="_blank" rel="noopener">☕ Apoiar pelo Mercado Pago</a>
+    <img class="qr" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMzdtbSIgaGVpZ2h0PSIzN21tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzNyAzNyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNSwySDZWM0g1ek02LDJIN1YzSDZ6TTcsMkg4VjNIN3pNOCwySDlWM0g4ek0xMCwySDExVjNIMTB6TTExLDJIMTJWM0gxMXpNMTYsMkgxN1YzSDE2ek0yMCwySDIxVjNIMjB6TTI0LDJIMjVWM0gyNHpNMjgsMkgyOVYzSDI4ek0yOSwySDMwVjNIMjl6TTMwLDJIMzFWM0gzMHpNMzEsMkgzMlYzSDMxek0zMiwySDMzVjNIMzJ6TTMzLDJIMzRWM0gzM3pNMzQsMkgzNVYzSDM0ek0yLDNIM1Y0SDJ6TTgsM0g5VjRIOHpNMTEsM0gxMlY0SDExek0xMiwzSDEzVjRIMTJ6TTE0LDNIMTVWNEgxNHpNMTUsM0gxNlY0SDE1ek0xNiwzSDE3VjRIMTZ6TTE5LDNIMjBWNEgxOXpNMjAsM0gyMVY0SDIwek0yMywzSDI0VjRIMjN6TTI0LDNIMjVWNEgyNHpNMjgsM0gyOVY0SDI4ek0zNCwzSDM1VjRIMzR6TTIsNEgzVjVIMnpNNCw0SDVWNUg0ek01LDRINlY1SDV6TTYsNEg3VjVINnpNOCw0SDlWNUg4ek0xMCw0SDExVjVIMTB6TTE0LDRIMTVWNUgxNHpNMTYsNEgxN1Y1SDE2ek0yMCw0SDIxVjVIMjB6TTIxLDRIMjJWNUgyMXpNMjIsNEgyM1Y1SDIyek0yNCw0SDI1VjVIMjR6TTI4LDRIMjlWNUgyOHpNMzAsNEgzMVY1SDMwek0zMSw0SDMyVjVIMzF6TTMyLDRIMzNWNUgzMnpNMzQsNEgzNVY1SDM0ek0yLDVIM1Y2SDJ6TTQsNUg1VjZINHpNNSw1SDZWNkg1ek02LDVIN1Y2SDZ6TTgsNUg5VjZIOHpNMTEsNUgxMlY2SDExek0xMiw1SDEzVjZIMTJ6TTEzLDVIMTRWNkgxM3pNMTYsNUgxN1Y2SDE2ek0xNyw1SDE4VjZIMTd6TTE4LDVIMTlWNkgxOHpNMjAsNUgyMVY2SDIwek0yMiw1SDIzVjZIMjJ6TTI0LDVIMjVWNkgyNHpNMjUsNUgyNlY2SDI1ek0yOCw1SDI5VjZIMjh6TTMwLDVIMzFWNkgzMHpNMzEsNUgzMlY2SDMxek0zMiw1SDMzVjZIMzJ6TTM0LDVIMzVWNkgzNHpNMiw2SDNWN0gyek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTExLDZIMTJWN0gxMXpNMTMsNkgxNFY3SDEzek0xNCw2SDE1VjdIMTR6TTE1LDZIMTZWN0gxNXpNMTYsNkgxN1Y3SDE2ek0xNyw2SDE4VjdIMTd6TTE4LDZIMTlWN0gxOHpNMTksNkgyMFY3SDE5ek0yMCw2SDIxVjdIMjB6TTIxLDZIMjJWN0gyMXpNMjIsNkgyM1Y3SDIyek0yNCw2SDI1VjdIMjR6TTI1LDZIMjZWN0gyNXpNMjYsNkgyN1Y3SDI2ek0yOCw2SDI5VjdIMjh6TTMwLDZIMzFWN0gzMHpNMzEsNkgzMlY3SDMxek0zMiw2SDMzVjdIMzJ6TTM0LDZIMzVWN0gzNHpNMiw3SDNWOEgyek04LDdIOVY4SDh6TTEwLDdIMTFWOEgxMHpNMTIsN0gxM1Y4SDEyek0xNSw3SDE2VjhIMTV6TTE4LDdIMTlWOEgxOHpNMjIsN0gyM1Y4SDIyek0yNCw3SDI1VjhIMjR6TTI2LDdIMjdWOEgyNnpNMjgsN0gyOVY4SDI4ek0zNCw3SDM1VjhIMzR6TTIsOEgzVjlIMnpNMyw4SDRWOUgzek00LDhINVY5SDR6TTUsOEg2VjlINXpNNiw4SDdWOUg2ek03LDhIOFY5SDd6TTgsOEg5VjlIOHpNMTAsOEgxMVY5SDEwek0xMiw4SDEzVjlIMTJ6TTE0LDhIMTVWOUgxNHpNMTYsOEgxN1Y5SDE2ek0xOCw4SDE5VjlIMTh6TTIwLDhIMjFWOUgyMHpNMjIsOEgyM1Y5SDIyek0yNCw4SDI1VjlIMjR6TTI2LDhIMjdWOUgyNnpNMjgsOEgyOVY5SDI4ek0yOSw4SDMwVjlIMjl6TTMwLDhIMzFWOUgzMHpNMzEsOEgzMlY5SDMxek0zMiw4SDMzVjlIMzJ6TTMzLDhIMzRWOUgzM3pNMzQsOEgzNVY5SDM0ek0xMiw5SDEzVjEwSDEyek0yMCw5SDIxVjEwSDIwek0yNCw5SDI1VjEwSDI0ek0yNiw5SDI3VjEwSDI2ek0yLDEwSDNWMTFIMnpNNCwxMEg1VjExSDR6TTgsMTBIOVYxMUg4ek05LDEwSDEwVjExSDl6TTExLDEwSDEyVjExSDExek0xMiwxMEgxM1YxMUgxMnpNMTMsMTBIMTRWMTFIMTN6TTE3LDEwSDE4VjExSDE3ek0xOCwxMEgxOVYxMUgxOHpNMjEsMTBIMjJWMTFIMjF6TTI1LDEwSDI2VjExSDI1ek0yNiwxMEgyN1YxMUgyNnpNMjksMTBIMzBWMTFIMjl6TTMyLDEwSDMzVjExSDMyek0zNCwxMEgzNVYxMUgzNHpNMiwxMUgzVjEySDJ6TTQsMTFINVYxMkg0ek01LDExSDZWMTJINXpNNywxMUg4VjEySDd6TTEwLDExSDExVjEySDEwek0xMiwxMUgxM1YxMkgxMnpNMTYsMTFIMTdWMTJIMTZ6TTE3LDExSDE4VjEySDE3ek0yMSwxMUgyMlYxMkgyMXpNMjIsMTFIMjNWMTJIMjJ6TTI1LDExSDI2VjEySDI1ek0yOCwxMUgyOVYxMkgyOHpNMzEsMTFIMzJWMTJIMzF6TTMzLDExSDM0VjEySDMzek0zNCwxMUgzNVYxMkgzNHpNMywxMkg0VjEzSDN6TTUsMTJINlYxM0g1ek02LDEySDdWMTNINnpNNywxMkg4VjEzSDd6TTgsMTJIOVYxM0g4ek05LDEySDEwVjEzSDl6TTExLDEySDEyVjEzSDExek0xNSwxMkgxNlYxM0gxNXpNMTYsMTJIMTdWMTNIMTZ6TTE3LDEySDE4VjEzSDE3ek0xOSwxMkgyMFYxM0gxOXpNMjAsMTJIMjFWMTNIMjB6TTIxLDEySDIyVjEzSDIxek0yMywxMkgyNFYxM0gyM3pNMjQsMTJIMjVWMTNIMjR6TTI1LDEySDI2VjEzSDI1ek0yNywxMkgyOFYxM0gyN3pNMzEsMTJIMzJWMTNIMzF6TTMyLDEySDMzVjEzSDMyek0zNCwxMkgzNVYxM0gzNHpNMiwxM0gzVjE0SDJ6TTQsMTNINVYxNEg0ek02LDEzSDdWMTRINnpNNywxM0g4VjE0SDd6TTEwLDEzSDExVjE0SDEwek0xMywxM0gxNFYxNEgxM3pNMTYsMTNIMTdWMTRIMTZ6TTE4LDEzSDE5VjE0SDE4ek0yMCwxM0gyMVYxNEgyMHpNMjEsMTNIMjJWMTRIMjF6TTIyLDEzSDIzVjE0SDIyek0yNCwxM0gyNVYxNEgyNHpNMjUsMTNIMjZWMTRIMjV6TTI3LDEzSDI4VjE0SDI3ek0yOCwxM0gyOVYxNEgyOHpNMjksMTNIMzBWMTRIMjl6TTMwLDEzSDMxVjE0SDMwek0zMSwxM0gzMlYxNEgzMXpNNCwxNEg1VjE1SDR6TTUsMTRINlYxNUg1ek02LDE0SDdWMTVINnpNNywxNEg4VjE1SDd6TTgsMTRIOVYxNUg4ek0xMCwxNEgxMVYxNUgxMHpNMTEsMTRIMTJWMTVIMTF6TTE0LDE0SDE1VjE1SDE0ek0xNSwxNEgxNlYxNUgxNXpNMTYsMTRIMTdWMTVIMTZ6TTE4LDE0SDE5VjE1SDE4ek0xOSwxNEgyMFYxNUgxOXpNMjAsMTRIMjFWMTVIMjB6TTIyLDE0SDIzVjE1SDIyek0yMywxNEgyNFYxNUgyM3pNMjQsMTRIMjVWMTVIMjR6TTI2LDE0SDI3VjE1SDI2ek0yOCwxNEgyOVYxNUgyOHpNMjksMTRIMzBWMTVIMjl6TTM0LDE0SDM1VjE1SDM0ek0yLDE1SDNWMTZIMnpNMywxNUg0VjE2SDN6TTYsMTVIN1YxNkg2ek03LDE1SDhWMTZIN3pNMTAsMTVIMTFWMTZIMTB6TTExLDE1SDEyVjE2SDExek0xMiwxNUgxM1YxNkgxMnpNMTMsMTVIMTRWMTZIMTN6TTE2LDE1SDE3VjE2SDE2ek0xOCwxNUgxOVYxNkgxOHpNMjAsMTVIMjFWMTZIMjB6TTIyLDE1SDIzVjE2SDIyek0yNCwxNUgyNVYxNkgyNHpNMjUsMTVIMjZWMTZIMjV6TTI2LDE1SDI3VjE2SDI2ek0yNywxNUgyOFYxNkgyN3pNMjgsMTVIMjlWMTZIMjh6TTI5LDE1SDMwVjE2SDI5ek0zMSwxNUgzMlYxNkgzMXpNMzMsMTVIMzRWMTZIMzN6TTM0LDE1SDM1VjE2SDM0ek0yLDE2SDNWMTdIMnpNNiwxNkg3VjE3SDZ6TTcsMTZIOFYxN0g3ek04LDE2SDlWMTdIOHpNMTAsMTZIMTFWMTdIMTB6TTExLDE2SDEyVjE3SDExek0xMiwxNkgxM1YxN0gxMnpNMTMsMTZIMTRWMTdIMTN6TTE0LDE2SDE1VjE3SDE0ek0xNSwxNkgxNlYxN0gxNXpNMTgsMTZIMTlWMTdIMTh6TTIyLDE2SDIzVjE3SDIyek0yMywxNkgyNFYxN0gyM3pNMjUsMTZIMjZWMTdIMjV6TTI5LDE2SDMwVjE3SDI5ek0zMiwxNkgzM1YxN0gzMnpNMzQsMTZIMzVWMTdIMzR6TTMsMTdINFYxOEgzek00LDE3SDVWMThINHpNNiwxN0g3VjE4SDZ6TTcsMTdIOFYxOEg3ek0xMiwxN0gxM1YxOEgxMnpNMTQsMTdIMTVWMThIMTR6TTE1LDE3SDE2VjE4SDE1ek0xNiwxN0gxN1YxOEgxNnpNMTcsMTdIMThWMThIMTd6TTE4LDE3SDE5VjE4SDE4ek0yMCwxN0gyMVYxOEgyMHpNMjEsMTdIMjJWMThIMjF6TTIyLDE3SDIzVjE4SDIyek0yNCwxN0gyNVYxOEgyNHpNMjUsMTdIMjZWMThIMjV6TTI3LDE3SDI4VjE4SDI3ek0yOCwxN0gyOVYxOEgyOHpNMzEsMTdIMzJWMThIMzF6TTQsMThINVYxOUg0ek01LDE4SDZWMTlINXpNNiwxOEg3VjE5SDZ6TTgsMThIOVYxOUg4ek05LDE4SDEwVjE5SDl6TTEyLDE4SDEzVjE5SDEyek0xMywxOEgxNFYxOUgxM3pNMTQsMThIMTVWMTlIMTR6TTE4LDE4SDE5VjE5SDE4ek0yMiwxOEgyM1YxOUgyMnpNMjUsMThIMjZWMTlIMjV6TTI2LDE4SDI3VjE5SDI2ek0yOCwxOEgyOVYxOUgyOHpNMjksMThIMzBWMTlIMjl6TTMxLDE4SDMyVjE5SDMxek0zMywxOEgzNFYxOUgzM3pNMiwxOUgzVjIwSDJ6TTMsMTlINFYyMEgzek00LDE5SDVWMjBINHpNNiwxOUg3VjIwSDZ6TTcsMTlIOFYyMEg3ek05LDE5SDEwVjIwSDl6TTEwLDE5SDExVjIwSDEwek0xMSwxOUgxMlYyMEgxMXpNMTIsMTlIMTNWMjBIMTJ6TTEzLDE5SDE0VjIwSDEzek0xNywxOUgxOFYyMEgxN3pNMTgsMTlIMTlWMjBIMTh6TTE5LDE5SDIwVjIwSDE5ek0yMSwxOUgyMlYyMEgyMXpNMjIsMTlIMjNWMjBIMjJ6TTIzLDE5SDI0VjIwSDIzek0yNCwxOUgyNVYyMEgyNHpNMjUsMTlIMjZWMjBIMjV6TTI2LDE5SDI3VjIwSDI2ek0yOCwxOUgyOVYyMEgyOHpNMzEsMTlIMzJWMjBIMzF6TTM0LDE5SDM1VjIwSDM0ek0yLDIwSDNWMjFIMnpNOCwyMEg5VjIxSDh6TTEwLDIwSDExVjIxSDEwek0xMiwyMEgxM1YyMUgxMnpNMTMsMjBIMTRWMjFIMTN6TTE0LDIwSDE1VjIxSDE0ek0xNiwyMEgxN1YyMUgxNnpNMTcsMjBIMThWMjFIMTd6TTIxLDIwSDIyVjIxSDIxek0yMiwyMEgyM1YyMUgyMnpNMjUsMjBIMjZWMjFIMjV6TTI2LDIwSDI3VjIxSDI2ek0yNywyMEgyOFYyMUgyN3pNMjgsMjBIMjlWMjFIMjh6TTI5LDIwSDMwVjIxSDI5ek0zMSwyMEgzMlYyMUgzMXpNMzIsMjBIMzNWMjFIMzJ6TTM0LDIwSDM1VjIxSDM0ek0zLDIxSDRWMjJIM3pNNywyMUg4VjIySDd6TTEyLDIxSDEzVjIySDEyek0xMywyMUgxNFYyMkgxM3pNMTQsMjFIMTVWMjJIMTR6TTE3LDIxSDE4VjIySDE3ek0xOCwyMUgxOVYyMkgxOHpNMTksMjFIMjBWMjJIMTl6TTIyLDIxSDIzVjIySDIyek0yMywyMUgyNFYyMkgyM3pNMjUsMjFIMjZWMjJIMjV6TTI2LDIxSDI3VjIySDI2ek0yNywyMUgyOFYyMkgyN3pNMjgsMjFIMjlWMjJIMjh6TTMwLDIxSDMxVjIySDMwek0zMSwyMUgzMlYyMkgzMXpNMzMsMjFIMzRWMjJIMzN6TTM0LDIxSDM1VjIySDM0ek0yLDIySDNWMjNIMnpNNCwyMkg1VjIzSDR6TTcsMjJIOFYyM0g3ek04LDIySDlWMjNIOHpNOSwyMkgxMFYyM0g5ek0xMCwyMkgxMVYyM0gxMHpNMTEsMjJIMTJWMjNIMTF6TTE1LDIySDE2VjIzSDE1ek0xOSwyMkgyMFYyM0gxOXpNMjEsMjJIMjJWMjNIMjF6TTIzLDIySDI0VjIzSDIzek0yNiwyMkgyN1YyM0gyNnpNMjgsMjJIMjlWMjNIMjh6TTQsMjNINVYyNEg0ek01LDIzSDZWMjRINXpNNywyM0g4VjI0SDd6TTExLDIzSDEyVjI0SDExek0xMywyM0gxNFYyNEgxM3pNMTQsMjNIMTVWMjRIMTR6TTE1LDIzSDE2VjI0SDE1ek0xNiwyM0gxN1YyNEgxNnpNMTksMjNIMjBWMjRIMTl6TTI1LDIzSDI2VjI0SDI1ek0yNiwyM0gyN1YyNEgyNnpNMjcsMjNIMjhWMjRIMjd6TTI4LDIzSDI5VjI0SDI4ek0yOSwyM0gzMFYyNEgyOXpNMzEsMjNIMzJWMjRIMzF6TTMyLDIzSDMzVjI0SDMyek0zNCwyM0gzNVYyNEgzNHpNMiwyNEgzVjI1SDJ6TTMsMjRINFYyNUgzek00LDI0SDVWMjVINHpNNiwyNEg3VjI1SDZ6TTcsMjRIOFYyNUg3ek04LDI0SDlWMjVIOHpNMTIsMjRIMTNWMjVIMTJ6TTEzLDI0SDE0VjI1SDEzek0xNCwyNEgxNVYyNUgxNHpNMTcsMjRIMThWMjVIMTd6TTIxLDI0SDIyVjI1SDIxek0yNCwyNEgyNVYyNUgyNHpNMjUsMjRIMjZWMjVIMjV6TTM0LDI0SDM1VjI1SDM0ek00LDI1SDVWMjZINHpNNSwyNUg2VjI2SDV6TTYsMjVIN1YyNkg2ek05LDI1SDEwVjI2SDl6TTEwLDI1SDExVjI2SDEwek0xMSwyNUgxMlYyNkgxMXpNMTIsMjVIMTNWMjZIMTJ6TTEzLDI1SDE0VjI2SDEzek0xNiwyNUgxN1YyNkgxNnpNMjAsMjVIMjFWMjZIMjB6TTI5LDI1SDMwVjI2SDI5ek0zMCwyNUgzMVYyNkgzMHpNMzEsMjVIMzJWMjZIMzF6TTIsMjZIM1YyN0gyek0zLDI2SDRWMjdIM3pNNiwyNkg3VjI3SDZ6TTgsMjZIOVYyN0g4ek0xMCwyNkgxMVYyN0gxMHpNMTEsMjZIMTJWMjdIMTF6TTE1LDI2SDE2VjI3SDE1ek0xNywyNkgxOFYyN0gxN3pNMTgsMjZIMTlWMjdIMTh6TTIwLDI2SDIxVjI3SDIwek0yMSwyNkgyMlYyN0gyMXpNMjIsMjZIMjNWMjdIMjJ6TTI1LDI2SDI2VjI3SDI1ek0yNiwyNkgyN1YyN0gyNnpNMjcsMjZIMjhWMjdIMjd6TTI4LDI2SDI5VjI3SDI4ek0yOSwyNkgzMFYyN0gyOXpNMzAsMjZIMzFWMjdIMzB6TTEwLDI3SDExVjI4SDEwek0xMSwyN0gxMlYyOEgxMXpNMTQsMjdIMTVWMjhIMTR6TTE1LDI3SDE2VjI4SDE1ek0xNiwyN0gxN1YyOEgxNnpNMTcsMjdIMThWMjhIMTd6TTE4LDI3SDE5VjI4SDE4ek0yMSwyN0gyMlYyOEgyMXpNMjIsMjdIMjNWMjhIMjJ6TTI2LDI3SDI3VjI4SDI2ek0zMCwyN0gzMVYyOEgzMHpNMzQsMjdIMzVWMjhIMzR6TTIsMjhIM1YyOUgyek0zLDI4SDRWMjlIM3pNNCwyOEg1VjI5SDR6TTUsMjhINlYyOUg1ek02LDI4SDdWMjlINnpNNywyOEg4VjI5SDd6TTgsMjhIOVYyOUg4ek0xMCwyOEgxMVYyOUgxMHpNMTEsMjhIMTJWMjlIMTF6TTEyLDI4SDEzVjI5SDEyek0xMywyOEgxNFYyOUgxM3pNMTUsMjhIMTZWMjlIMTV6TTE3LDI4SDE4VjI5SDE3ek0xOSwyOEgyMFYyOUgxOXpNMjAsMjhIMjFWMjlIMjB6TTIxLDI4SDIyVjI5SDIxek0yMywyOEgyNFYyOUgyM3pNMjQsMjhIMjVWMjlIMjR6TTI2LDI4SDI3VjI5SDI2ek0yOCwyOEgyOVYyOUgyOHpNMzAsMjhIMzFWMjlIMzB6TTMxLDI4SDMyVjI5SDMxek0zMiwyOEgzM1YyOUgzMnpNMzMsMjhIMzRWMjlIMzN6TTM0LDI4SDM1VjI5SDM0ek0yLDI5SDNWMzBIMnpNOCwyOUg5VjMwSDh6TTExLDI5SDEyVjMwSDExek0xMiwyOUgxM1YzMEgxMnpNMTMsMjlIMTRWMzBIMTN6TTE0LDI5SDE1VjMwSDE0ek0xNywyOUgxOFYzMEgxN3pNMjAsMjlIMjFWMzBIMjB6TTI0LDI5SDI1VjMwSDI0ek0yNSwyOUgyNlYzMEgyNXpNMjYsMjlIMjdWMzBIMjZ6TTMwLDI5SDMxVjMwSDMwek0zMSwyOUgzMlYzMEgzMXpNMzQsMjlIMzVWMzBIMzR6TTIsMzBIM1YzMUgyek00LDMwSDVWMzFINHpNNSwzMEg2VjMxSDV6TTYsMzBIN1YzMUg2ek04LDMwSDlWMzFIOHpNMTIsMzBIMTNWMzFIMTJ6TTEzLDMwSDE0VjMxSDEzek0xNSwzMEgxNlYzMUgxNXpNMTYsMzBIMTdWMzFIMTZ6TTE3LDMwSDE4VjMxSDE3ek0xOCwzMEgxOVYzMUgxOHpNMTksMzBIMjBWMzFIMTl6TTIwLDMwSDIxVjMxSDIwek0yMSwzMEgyMlYzMUgyMXpNMjIsMzBIMjNWMzFIMjJ6TTIzLDMwSDI0VjMxSDIzek0yNCwzMEgyNVYzMUgyNHpNMjUsMzBIMjZWMzFIMjV6TTI2LDMwSDI3VjMxSDI2ek0yNywzMEgyOFYzMUgyN3pNMjgsMzBIMjlWMzFIMjh6TTI5LDMwSDMwVjMxSDI5ek0zMCwzMEgzMVYzMUgzMHpNMzMsMzBIMzRWMzFIMzN6TTM0LDMwSDM1VjMxSDM0ek0yLDMxSDNWMzJIMnpNNCwzMUg1VjMySDR6TTUsMzFINlYzMkg1ek02LDMxSDdWMzJINnpNOCwzMUg5VjMySDh6TTExLDMxSDEyVjMySDExek0xNSwzMUgxNlYzMkgxNXpNMTYsMzFIMTdWMzJIMTZ6TTE4LDMxSDE5VjMySDE4ek0xOSwzMUgyMFYzMkgxOXpNMjAsMzFIMjFWMzJIMjB6TTIyLDMxSDIzVjMySDIyek0yNCwzMUgyNVYzMkgyNHpNMjUsMzFIMjZWMzJIMjV6TTI3LDMxSDI4VjMySDI3ek0yOSwzMUgzMFYzMkgyOXpNMzAsMzFIMzFWMzJIMzB6TTMxLDMxSDMyVjMySDMxek0zNCwzMUgzNVYzMkgzNHpNMiwzMkgzVjMzSDJ6TTQsMzJINVYzM0g0ek01LDMySDZWMzNINXpNNiwzMkg3VjMzSDZ6TTgsMzJIOVYzM0g4ek0xMCwzMkgxMVYzM0gxMHpNMTIsMzJIMTNWMzNIMTJ6TTEzLDMySDE0VjMzSDEzek0xNCwzMkgxNVYzM0gxNHpNMTYsMzJIMTdWMzNIMTZ6TTE4LDMySDE5VjMzSDE4ek0yMiwzMkgyM1YzM0gyMnpNMjQsMzJIMjVWMzNIMjR6TTI1LDMySDI2VjMzSDI1ek0yNywzMkgyOFYzM0gyN3pNMjksMzJIMzBWMzNIMjl6TTMwLDMySDMxVjMzSDMwek0zMywzMkgzNFYzM0gzM3pNMzQsMzJIMzVWMzNIMzR6TTIsMzNIM1YzNEgyek04LDMzSDlWMzRIOHpNMTEsMzNIMTJWMzRIMTF6TTEzLDMzSDE0VjM0SDEzek0xNSwzM0gxNlYzNEgxNXpNMTcsMzNIMThWMzRIMTd6TTE4LDMzSDE5VjM0SDE4ek0yMSwzM0gyMlYzNEgyMXpNMjIsMzNIMjNWMzRIMjJ6TTI0LDMzSDI1VjM0SDI0ek0yNiwzM0gyN1YzNEgyNnpNMjksMzNIMzBWMzRIMjl6TTMwLDMzSDMxVjM0SDMwek0zMSwzM0gzMlYzNEgzMXpNMiwzNEgzVjM1SDJ6TTMsMzRINFYzNUgzek00LDM0SDVWMzVINHpNNSwzNEg2VjM1SDV6TTYsMzRIN1YzNUg2ek03LDM0SDhWMzVIN3pNOCwzNEg5VjM1SDh6TTEwLDM0SDExVjM1SDEwek0xMSwzNEgxMlYzNUgxMXpNMTMsMzRIMTRWMzVIMTN6TTE1LDM0SDE2VjM1SDE1ek0xOCwzNEgxOVYzNUgxOHpNMjIsMzRIMjNWMzVIMjJ6TTI2LDM0SDI3VjM1SDI2ek0yNywzNEgyOFYzNUgyN3pNMjgsMzRIMjlWMzVIMjh6TTI5LDM0SDMwVjM1SDI5ek0zMCwzNEgzMVYzNUgzMHpNMzEsMzRIMzJWMzVIMzF6TTM0LDM0SDM1VjM1SDM0eiIgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="QR code para apoiar pelo Mercado Pago">
+    <small class="aviso">Aponte a câmera do celular para o QR code.</small>
   </section>
 
   <footer>© Duo Workspace</footer>
@@ -85,6 +121,24 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
 
 <script>
 const ENDPOINT = 'https://dw-links.duoworkspace.workers.dev';
+
+function evento(tipo) {
+  try { fetch(ENDPOINT + '/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo }), keepalive: true }); } catch (e) {}
+}
+evento('visita');
+
+// Parallax e revelação ao rolar
+const pars = [...document.querySelectorAll('.par')];
+let ticando = false;
+function paraDaTela() {
+  const y = window.scrollY;
+  pars.forEach(el => { el.style.transform = 'translateY(' + (-y * Number(el.dataset.vel)) + 'px)'; });
+  ticando = false;
+}
+window.addEventListener('scroll', () => { if (!ticando) { ticando = true; requestAnimationFrame(paraDaTela); } }, { passive: true });
+paraDaTela();
+const vistos = new IntersectionObserver(entradas => entradas.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visto'); vistos.unobserve(en.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.revela').forEach(el => vistos.observe(el));
 
 // Formulário de e-mail
 document.getElementById('form').addEventListener('submit', async (e) => {
@@ -105,7 +159,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   }
 });
 
-// Cancelar
+// Cancelar aviso
 document.getElementById('form-cancelar').addEventListener('submit', async (e) => {
   e.preventDefault();
   const msg = document.getElementById('msg-cancelar');
@@ -116,30 +170,44 @@ document.getElementById('form-cancelar').addEventListener('submit', async (e) =>
   } catch (err) { msg.textContent = 'Não foi possível agora. Tente de novo.'; }
 });
 
+document.getElementById('btn-apoio').addEventListener('click', () => evento('apoio_clique'));
+
 // Quiz
 const PERSONAGENS = {
-  cody: { nome: 'Cody', texto: 'Você é o Cody: animado, cheio de ideias e sempre achando que vai dar certo. Quase sempre dá, só que do jeito dele.' },
-  may: { nome: 'May', texto: 'Você é a May: direta, debochada e a primeira a perceber a furada. Ninguém passa nada por você.' },
-  irene: { nome: 'Dona Irene', texto: 'Você é a Dona Irene: manda no prédio inteiro e sabe de tudo que acontece no corredor.' },
-  ademar: { nome: 'Ademar', texto: 'Você é o Ademar: cheio de energia, não para nunca e chama todo mundo para o próximo treino.' }
+  cody: { nome: 'Cody', texto: 'Você é o Cody: animado, cheio de ideias e com a certeza de que vai dar certo. Quase sempre dá, só que do jeito dele.' },
+  may: { nome: 'May', texto: 'Você é a May: direta, debochada e a primeira a perceber a furada. Pesquisa antes de acreditar e não passa nada batido.' },
+  jorge: { nome: 'Seu Jorge', texto: 'Você é o Seu Jorge: tem uma história para todo assunto e um jeito de transformar qualquer conversa numa aula de vida.' },
+  betao: { nome: 'Betão', texto: 'Você é o Betão: festeiro, exagerado e sempre com uma camada a mais de roupa. Se tem festa, você chegou primeiro.' },
+  vizinho: { nome: 'O vizinho', texto: 'Você é o vizinho: não tem hora certa, não pede licença e aparece sempre no momento errado. Com carinho.' }
 };
-const PERGUNTAS = [
-  { q: 'Caiu dinheiro na sua conta por engano. O que você faz?', o: [['Corro para gastar', 'cody'], ['Devolvo na hora', 'may'], ['Chamo a vizinha para a conversa', 'irene'], ['Conto para o grupo do prédio', 'ademar']] },
-  { q: 'Seu melhor amigo marca uma reunião às 7 da manhã. Você...', o: [['Vai, mas chega atrasado', 'cody'], ['Manda um áudio debochando', 'may'], ['Liga para confirmar', 'irene'], ['Marca outra para depois', 'ademar']] },
-  { q: 'Você ganha um presente de amigo secreto. Você prefere...', o: [['Algo útil', 'may'], ['Algo engraçado', 'cody'], ['Algo feito à mão', 'irene'], ['Algo para usar no treino', 'ademar']] },
-  { q: 'Num grupo de família, alguém manda uma notícia suspeita. Você...', o: [['Pesquisa antes de compartilhar', 'may'], ['Compartilha e depois percebe', 'cody'], ['Liga para perguntar', 'irene'], ['Defende a notícia com emoji', 'ademar']] },
-  { q: 'Qual é o seu lugar favorito na casa?', o: [['Sofá, com o controle', 'cody'], ['Mesa, com café', 'may'], ['Janela, vendo o movimento', 'irene'], ['Qualquer lugar que tenha espaço para exercício', 'ademar']] }
+const BANCO = [
+  { q: 'Caiu dinheiro na sua conta por engano. O que você faz?', o: [['Corre para gastar antes que alguém perceba', 'cody'], ['Devolve na hora e manda o print', 'may'], ['Liga para o banco e conta a história da vida inteira', 'jorge'], ['Chama todo mundo para comemorar', 'betao']] },
+  { q: 'Seu amigo marca uma reunião às 7 da manhã. Você...', o: [['Vai, mas chega atrasado', 'cody'], ['Manda um áudio debochando', 'may'], ['Aparece de pijama e ninguém reclama', 'vizinho'], ['Vai com três casacos, por precaução', 'betao']] },
+  { q: 'Uma mensagem diz que sua conta será bloqueada se você clicar num link. Você...', o: [['Clica com medo e depois se arrepende', 'cody'], ['Abre o app oficial e confere por lá', 'may'], ['Vai à agência pessoalmente, de ônibus', 'jorge'], ['Dá uma volta no quarteirão para pensar', 'vizinho']] },
+  { q: 'Você ganha um presente de amigo secreto. Prefere...', o: [['Algo engraçado', 'cody'], ['Algo útil', 'may'], ['Algo feito à mão, com história', 'jorge'], ['Algo para vestir em duas camadas', 'betao']] },
+  { q: 'Um vizinho pede para usar seu Wi-Fi "só um minutinho". Você...', o: [['Já manda a senha', 'cody'], ['Pergunta para quê', 'may'], ['Empresta e fica sabendo da vida dele', 'jorge'], ['Empresta e passa a ser o dono do roteador', 'vizinho']] },
+  { q: 'A conta de luz chegou mais alta. Primeira reação?', o: [['Procura quem fez a conta', 'cody'], ['Confere linha por linha', 'may'], ['Reclama no meio da rua', 'betao'], ['Pede para todo o prédio apagar a luz', 'vizinho']] },
+  { q: 'Qual é o seu lugar favorito na casa?', o: [['Sofá, com o controle', 'cody'], ['Mesa, com café e planilha', 'may'], ['Varanda, contando a vida de quem passa', 'jorge'], ['Porta, para receber todo mundo', 'betao']] },
+  { q: 'Você encontra um celular perdido na rua. Você...', o: [['Anuncia no grupo do bairro e espera a ligação animado', 'cody'], ['Entrega no balcão mais próximo', 'may'], ['Deixa com o seu conhecido do bar', 'jorge'], ['Coloca a foto no portão, com um cartaz enorme', 'vizinho']] },
+  { q: 'Seu grupo da família vai fazer uma festa surpresa. Você...', o: [['Já sabe e não consegue guardar segredo', 'cody'], ['Monta a lista de convidados numa planilha', 'may'], ['Faz um discurso de dez minutos', 'jorge'], ['Leva a comida de todo mundo', 'betao']] },
+  { q: 'Qual dessas frases você mais já disse?', o: [['Isso não vai dar errado', 'cody'], ['Eu avisei', 'may'], ['No meu tempo era diferente', 'jorge'], ['Só mais uma', 'betao']] },
+  { q: 'Alguém na rua pede ajuda com uma história estranha. Você...', o: [['Fica com dó e já quer ajudar', 'cody'], ['Pergunta o nome e confere se é verdade', 'may'], ['Dá um lanche e um conselho', 'jorge'], ['Chama o vizinho para ver também', 'vizinho']] }
 ];
+
+const embaralha = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
 function renderQuiz() {
   const salvo = localStorage.getItem('dw-quiz');
-  if (salvo) return mostrarResultado(salvo, true);
+  if (salvo && PERSONAGENS[salvo]) return mostrarResultado(salvo, true);
+  const perguntas = embaralha(BANCO).slice(0, 5).map(p => ({ q: p.q, o: embaralha(p.o) }));
   let i = 0, pontos = {};
   const corpo = document.getElementById('quiz-corpo');
+  evento('quiz_inicio');
   function mostra() {
-    const p = PERGUNTAS[i];
-    corpo.innerHTML = '<p class="pergunta"></p><div class="opcoes"></div>';
-    corpo.querySelector('.pergunta').textContent = (i + 1) + '/' + PERGUNTAS.length + ' · ' + p.q;
+    const p = perguntas[i];
+    corpo.innerHTML = '<div class="barra"><div></div></div><p class="pergunta"></p><div class="opcoes"></div>';
+    corpo.querySelector('.barra div').style.width = (i / perguntas.length * 100) + '%';
+    corpo.querySelector('.pergunta').textContent = (i + 1) + '/' + perguntas.length + ' · ' + p.q;
     const box = corpo.querySelector('.opcoes');
     p.o.forEach(([txt, chave]) => {
       const b = document.createElement('button');
@@ -147,10 +215,13 @@ function renderQuiz() {
       b.onclick = () => {
         pontos[chave] = (pontos[chave] || 0) + 1;
         i++;
-        if (i < PERGUNTAS.length) mostra();
+        if (i < perguntas.length) mostra();
         else {
-          const vencedor = Object.entries(pontos).sort((a, b) => b[1] - a[1])[0][0];
+          const empate = Object.entries(pontos).filter(e => e[1] === Math.max(...Object.values(pontos))).map(e => e[0]);
+          const vencedor = embaralha(empate)[0];
           localStorage.setItem('dw-quiz', vencedor);
+          evento('quiz_fim');
+          evento('resultado_' + vencedor);
           mostrarResultado(vencedor, false);
         }
       };
@@ -159,17 +230,24 @@ function renderQuiz() {
   }
   mostra();
 }
-function mostrarResultado(chave, veio_do_salvo) {
-  const p = PERSONAGENS[chave] || PERSONAGENS.cody;
+
+function mostrarResultado(chave, veioDoSalvo) {
+  const p = PERSONAGENS[chave];
   const corpo = document.getElementById('quiz-corpo');
-  corpo.innerHTML = '<div class="resultado"><p>' + (veio_do_salvo ? 'Seu resultado salvo:' : 'Seu resultado:') + '</p><strong></strong><p></p></div><button class="bt" type="button" style="margin-top:12px">Refazer o quiz</button>';
+  corpo.innerHTML = '<div class="resultado"><p class="sub"></p><strong></strong><p class="txt"></p><div class="acoes"><button class="bt destaque" type="button" data-compartilhar>Compartilhar meu resultado</button><button class="bt" type="button" data-refazer>Refazer o quiz</button></div></div>';
+  corpo.querySelector('.sub').textContent = veioDoSalvo ? 'Seu resultado salvo:' : 'Seu resultado:';
   corpo.querySelector('strong').textContent = p.nome;
-  corpo.querySelectorAll('p')[1].textContent = p.texto;
-  corpo.querySelector('button').onclick = () => { localStorage.removeItem('dw-quiz'); renderQuiz(); };
+  corpo.querySelector('.txt').textContent = p.texto;
+  corpo.querySelector('[data-refazer]').onclick = () => { localStorage.removeItem('dw-quiz'); renderQuiz(); };
+  corpo.querySelector('[data-compartilhar]').onclick = async () => {
+    const texto = 'Meu resultado no quiz da Duo Workspace: ' + p.nome + '. E você?';
+    const url = location.href.split('#')[0];
+    if (navigator.share) { try { await navigator.share({ title: 'Duo Workspace', text: texto, url }); } catch (e) {} }
+    else { try { await navigator.clipboard.writeText(texto + ' ' + url); alert('Texto copiado. Cole onde quiser.'); } catch (e) {} }
+  };
 }
 renderQuiz();
 
-// Anúncio no canto
 document.getElementById('fechar-anuncio').onclick = () => document.getElementById('anuncio').remove();
 </script>
 </body>
