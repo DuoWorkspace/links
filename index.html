@@ -4,24 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Duo Workspace</title>
-<meta name="description" content="Histórias animadas de comédia com suspense. Uma parte nova por dia.">
+<meta name="description" content="Histórias animadas de comédia com suspense.">
 <style>
 @font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--fundo:#f1f9f7;--carta:#fff;--linha:#c9e2dd;--borda:#7fb8b0;--tinta:#17424f;--fraco:#456a74;--teal:#0b756c;--coral:#c93a28}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--fundo);color:var(--tinta);font-family:Texto,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:40px 16px}
-main{width:100%;max-width:440px;text-align:center}
+body{margin:0;min-height:100vh;background:var(--fundo);color:var(--tinta);font-family:Texto,"Segoe UI",sans-serif;padding:40px 16px 120px}
+main{width:100%;max-width:440px;margin:0 auto;text-align:center}
 .logo{width:96px;height:96px;margin:0 auto 14px;display:block}
 .dupla{width:100%;max-width:340px;border-radius:18px;border:2px solid var(--borda);display:block;margin:0 auto 18px}
-h1{font-family:Titulo,"Segoe UI",sans-serif;font-size:34px;margin:0 0 6px;color:var(--tinta)}
+h1{font-family:Titulo,"Segoe UI",sans-serif;font-size:34px;margin:0 0 6px}
 p.bio{margin:0 0 26px;color:var(--fraco);font-size:16px;line-height:1.45}
 .links{display:flex;flex-direction:column;gap:12px}
-a.bt{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 18px;border-radius:14px;background:var(--carta);border:2px solid var(--borda);color:var(--tinta);text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--borda);transition:transform .08s}
-a.bt:hover{transform:translateY(-2px)}
-a.bt:active{transform:translateY(2px);box-shadow:none}
-a.bt.destaque{background:var(--coral);border-color:var(--tinta);color:#fff;box-shadow:0 3px 0 var(--tinta)}
-svg{width:22px;height:22px;flex:none}
+a.bt,button.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 18px;border-radius:14px;background:var(--carta);border:2px solid var(--borda);color:var(--tinta);text-decoration:none;font:inherit;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--borda);cursor:pointer}
+a.bt:active,button.bt:active{transform:translateY(2px);box-shadow:none}
+.destaque{background:var(--coral)!important;border-color:var(--tinta)!important;color:#fff!important;box-shadow:0 3px 0 var(--tinta)!important}
+section{margin-top:34px;background:var(--carta);border:2px solid var(--linha);border-radius:16px;padding:20px;text-align:left}
+section h2{font-family:Titulo,"Segoe UI",sans-serif;font-size:22px;margin:0 0 6px;text-align:center}
+section p.sub{margin:0 0 14px;color:var(--fraco);font-size:14px;text-align:center}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fraco);line-height:1.4;margin:10px 0}
+label.ck input{margin-top:3px;flex:none}
+input[type=email]{width:100%;padding:13px;border-radius:10px;border:2px solid var(--linha);font:inherit;font-size:16px;color:var(--tinta)}
+.msg{min-height:20px;font-size:14px;margin:10px 0 0;text-align:center}
+.pergunta{font-weight:700;margin:12px 0 8px;text-align:center}
+.opcoes{display:flex;flex-direction:column;gap:8px}
+.opcoes button{padding:12px;border-radius:10px;border:2px solid var(--linha);background:#fff;font:inherit;font-size:15px;color:var(--tinta);cursor:pointer}
+.opcoes button:hover{border-color:var(--teal)}
+.resultado{text-align:center}
+.resultado strong{font-family:Titulo,"Segoe UI",sans-serif;font-size:26px;color:var(--coral)}
+small.aviso{display:block;color:var(--fraco);font-size:12px;margin-top:10px;text-align:center}
+#anuncio{position:fixed;right:12px;bottom:12px;width:240px;background:#fff;border:2px solid var(--borda);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 4px 14px rgba(23,66,79,.15)}
+#anuncio button{position:absolute;top:4px;right:6px;background:none;border:0;font-size:16px;cursor:pointer;color:var(--fraco)}
+#anuncio .espaco{color:var(--fraco);padding-right:14px}
 footer{margin-top:30px;color:var(--fraco);font-size:13px}
 </style>
 </head>
@@ -29,14 +44,115 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
 <main>
   <img class="logo" src="logo.svg" alt="Duo Workspace">
   <h1>Duo Workspace</h1>
-  <p class="bio">Histórias animadas de comédia com suspense. Uma parte nova por dia.</p>
+  <p class="bio">Histórias animadas de comédia com suspense.</p>
   <div class="links">
     <a class="bt destaque" href="https://www.youtube.com/@duoworkspace" target="_blank" rel="noopener">▶ Assistir no YouTube</a>
     <a class="bt" href="https://www.tiktok.com/@duoworkspace" target="_blank" rel="noopener">TikTok · @duoworkspace</a>
     <a class="bt" href="https://www.instagram.com/duo.workspace/" target="_blank" rel="noopener">Instagram · @duo.workspace</a>
     <a class="bt" href="https://www.facebook.com/profile.php?id=61597635852006" target="_blank" rel="noopener">Facebook · Duo Workspace</a>
   </div>
+
+  <section>
+    <h2>Quer saber quando sai parte nova?</h2>
+    <p class="sub">Só avisamos quando tiver episódio novo. Sem spam.</p>
+    <form id="form">
+      <input type="email" id="email" placeholder="seu@email.com" required autocomplete="email">
+      <label class="ck"><input type="checkbox" id="consent" required>
+        <span>Aceito receber aviso por e-mail quando sair um episódio novo. Posso cancelar quando quiser.</span></label>
+      <button class="bt destaque" type="submit">Quero receber</button>
+    </form>
+    <p class="msg" id="msg"></p>
+    <small class="aviso">Usamos seu e-mail só para esse aviso. Para sair, envie "cancelar" pelo Instagram ou escreva para o endereço que aparecer no vídeo. Seus dados não são vendidos nem compartilhados.</small>
+  </section>
+
+  <section id="quiz">
+    <h2>Qual personagem é você?</h2>
+    <p class="sub">Cinco perguntas. O resultado fica salvo neste aparelho.</p>
+    <div id="quiz-corpo"></div>
+  </section>
+
   <footer>© Duo Workspace</footer>
 </main>
+
+<div id="anuncio"><button id="fechar-anuncio" aria-label="Fechar">×</button><div class="espaco">Anúncio · espaço disponível</div></div>
+
+<script>
+const ENDPOINT = 'https://dw-links.duoworkspace.workers.dev';
+
+// Formulário de e-mail
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.textContent = 'Enviando...';
+  try {
+    const r = await fetch(ENDPOINT + '/inscrever', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: document.getElementById('email').value, consentimento: document.getElementById('consent').checked })
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.erro || 'Erro');
+    msg.textContent = 'Pronto! Você vai receber o aviso.';
+    document.getElementById('form').reset();
+  } catch (err) {
+    msg.textContent = err.message === 'Failed to fetch' ? 'Não foi possível enviar agora. Tente de novo.' : err.message;
+  }
+});
+
+// Quiz
+const PERSONAGENS = {
+  cody: { nome: 'Cody', texto: 'Você é o Cody: animado, cheio de ideias e sempre achando que vai dar certo. Quase sempre dá, só que do jeito dele.' },
+  may: { nome: 'May', texto: 'Você é a May: direta, debochada e a primeira a perceber a furada. Ninguém passa nada por você.' },
+  irene: { nome: 'Dona Irene', texto: 'Você é a Dona Irene: manda no prédio inteiro e sabe de tudo que acontece no corredor.' },
+  ademar: { nome: 'Ademar', texto: 'Você é o Ademar: cheio de energia, não para nunca e chama todo mundo para o próximo treino.' }
+};
+const PERGUNTAS = [
+  { q: 'Caiu dinheiro na sua conta por engano. O que você faz?', o: [['Corro para gastar', 'cody'], ['Devolvo na hora', 'may'], ['Chamo a vizinha para a conversa', 'irene'], ['Conto para o grupo do prédio', 'ademar']] },
+  { q: 'Seu melhor amigo marca uma reunião às 7 da manhã. Você...', o: [['Vai, mas chega atrasado', 'cody'], ['Manda um áudio debochando', 'may'], ['Liga para confirmar', 'irene'], ['Marca outra para depois', 'ademar']] },
+  { q: 'Você ganha um presente de amigo secreto. Você prefere...', o: [['Algo útil', 'may'], ['Algo engraçado', 'cody'], ['Algo feito à mão', 'irene'], ['Algo para usar no treino', 'ademar']] },
+  { q: 'Num grupo de família, alguém manda uma notícia suspeita. Você...', o: [['Pesquisa antes de compartilhar', 'may'], ['Compartilha e depois percebe', 'cody'], ['Liga para perguntar', 'irene'], ['Defende a notícia com emoji', 'ademar']] },
+  { q: 'Qual é o seu lugar favorito na casa?', o: [['Sofá, com o controle', 'cody'], ['Mesa, com café', 'may'], ['Janela, vendo o movimento', 'irene'], ['Qualquer lugar que tenha espaço para exercício', 'ademar']] }
+];
+
+function renderQuiz() {
+  const salvo = localStorage.getItem('dw-quiz');
+  if (salvo) return mostrarResultado(salvo, true);
+  let i = 0, pontos = {};
+  const corpo = document.getElementById('quiz-corpo');
+  function mostra() {
+    const p = PERGUNTAS[i];
+    corpo.innerHTML = '<p class="pergunta"></p><div class="opcoes"></div>';
+    corpo.querySelector('.pergunta').textContent = (i + 1) + '/' + PERGUNTAS.length + ' · ' + p.q;
+    const box = corpo.querySelector('.opcoes');
+    p.o.forEach(([txt, chave]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = txt;
+      b.onclick = () => {
+        pontos[chave] = (pontos[chave] || 0) + 1;
+        i++;
+        if (i < PERGUNTAS.length) mostra();
+        else {
+          const vencedor = Object.entries(pontos).sort((a, b) => b[1] - a[1])[0][0];
+          localStorage.setItem('dw-quiz', vencedor);
+          mostrarResultado(vencedor, false);
+        }
+      };
+      box.appendChild(b);
+    });
+  }
+  mostra();
+}
+function mostrarResultado(chave, veio_do_salvo) {
+  const p = PERSONAGENS[chave] || PERSONAGENS.cody;
+  const corpo = document.getElementById('quiz-corpo');
+  corpo.innerHTML = '<div class="resultado"><p>' + (veio_do_salvo ? 'Seu resultado salvo:' : 'Seu resultado:') + '</p><strong></strong><p></p></div><button class="bt" type="button" style="margin-top:12px">Refazer o quiz</button>';
+  corpo.querySelector('strong').textContent = p.nome;
+  corpo.querySelectorAll('p')[1].textContent = p.texto;
+  corpo.querySelector('button').onclick = () => { localStorage.removeItem('dw-quiz'); renderQuiz(); };
+}
+renderQuiz();
+
+// Anúncio no canto
+document.getElementById('fechar-anuncio').onclick = () => document.getElementById('anuncio').remove();
+</script>
 </body>
 </html>
