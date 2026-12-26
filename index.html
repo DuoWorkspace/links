@@ -62,7 +62,14 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
       <button class="bt destaque" type="submit">Quero receber</button>
     </form>
     <p class="msg" id="msg"></p>
-    <small class="aviso">Usamos seu e-mail só para esse aviso. Para sair, envie "cancelar" pelo Instagram ou escreva para o endereço que aparecer no vídeo. Seus dados não são vendidos nem compartilhados.</small>
+    <small class="aviso">Usamos seu e-mail só para esse aviso. Seus dados não são vendidos nem compartilhados.</small>
+    <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--fraco);font-size:13px;text-align:center">Quero cancelar o aviso</summary>
+      <form id="form-cancelar" style="margin-top:10px">
+        <input type="email" id="email-cancelar" placeholder="seu@email.com" required autocomplete="email">
+        <button class="bt" type="submit" style="margin-top:8px">Cancelar aviso</button>
+      </form>
+      <p class="msg" id="msg-cancelar"></p>
+    </details>
   </section>
 
   <section id="quiz">
@@ -96,6 +103,17 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   } catch (err) {
     msg.textContent = err.message === 'Failed to fetch' ? 'Não foi possível enviar agora. Tente de novo.' : err.message;
   }
+});
+
+// Cancelar
+document.getElementById('form-cancelar').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg-cancelar');
+  try {
+    await fetch(ENDPOINT + '/cancelar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('email-cancelar').value }) });
+    msg.textContent = 'Pronto. Seu e-mail foi removido da lista.';
+    e.target.reset();
+  } catch (err) { msg.textContent = 'Não foi possível agora. Tente de novo.'; }
 });
 
 // Quiz
