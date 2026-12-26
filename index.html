@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duo Workspace</title>
+<meta name="description" content="Histórias animadas de comédia com suspense. Uma parte nova por dia.">
+<style>
+@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--fundo:#f1f9f7;--carta:#fff;--linha:#c9e2dd;--borda:#7fb8b0;--tinta:#17424f;--fraco:#456a74;--teal:#0b756c;--coral:#c93a28}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--fundo);color:var(--tinta);font-family:Texto,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:40px 16px}
+main{width:100%;max-width:440px;text-align:center}
+.logo{width:96px;height:96px;margin:0 auto 14px;display:block}
+.dupla{width:100%;max-width:340px;border-radius:18px;border:2px solid var(--borda);display:block;margin:0 auto 18px}
+h1{font-family:Titulo,"Segoe UI",sans-serif;font-size:34px;margin:0 0 6px;color:var(--tinta)}
+p.bio{margin:0 0 26px;color:var(--fraco);font-size:16px;line-height:1.45}
+.links{display:flex;flex-direction:column;gap:12px}
+a.bt{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 18px;border-radius:14px;background:var(--carta);border:2px solid var(--borda);color:var(--tinta);text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 3px 0 var(--borda);transition:transform .08s}
+a.bt:hover{transform:translateY(-2px)}
+a.bt:active{transform:translateY(2px);box-shadow:none}
+a.bt.destaque{background:var(--coral);border-color:var(--tinta);color:#fff;box-shadow:0 3px 0 var(--tinta)}
+svg{width:22px;height:22px;flex:none}
+footer{margin-top:30px;color:var(--fraco);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.svg" alt="Duo Workspace">
+  <h1>Duo Workspace</h1>
+  <p class="bio">Histórias animadas de comédia com suspense. Uma parte nova por dia.</p>
+  <div class="links">
+    <a class="bt destaque" href="https://www.youtube.com/@duoworkspace" target="_blank" rel="noopener">▶ Assistir no YouTube</a>
+    <a class="bt" href="https://www.tiktok.com/@duoworkspace" target="_blank" rel="noopener">TikTok · @duoworkspace</a>
+    <a class="bt" href="https://www.instagram.com/duo.workspace/" target="_blank" rel="noopener">Instagram · @duo.workspace</a>
+    <a class="bt" href="https://www.facebook.com/profile.php?id=61597635852006" target="_blank" rel="noopener">Facebook · Duo Workspace</a>
+  </div>
+  <footer>© Duo Workspace</footer>
+</main>
+</body>
+</html>
