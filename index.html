@@ -134,6 +134,12 @@ footer{margin-top:30px;color:var(--fraco);font-size:13px}
     <div id="quiz-corpo"></div>
   </section>
 
+  <section id="quiz2" class="revela">
+    <h2>Que tipo de cabeça você tem?</h2>
+    <p class="sub">Teste de entretenimento: quatro perguntas, sem nota e sem conta de QI. Só pra se divertir.</p>
+    <div id="quiz2-corpo"></div>
+  </section>
+
   <section id="apoio" class="revela">
     <h2>Apoie o projeto</h2>
     <p class="sub">Se você curte as histórias, pode ajudar a manter os vídeos saindo. É opcional e não libera nada a mais.</p>
@@ -164,10 +170,19 @@ tema.onclick = () => {
   aplicaTema(novo);
 };
 
+// Aparelho do dono: abra ?eu=1 uma vez em cada aparelho seu. Esse aparelho deixa de contar.
+if (location.search.includes('eu=1')) localStorage.setItem('dw-eu', '1');
+if (location.search.includes('eu=0')) localStorage.removeItem('dw-eu');
+// Identidade anônima do aparelho (não é IP e não identifica a pessoa)
+let vid = localStorage.getItem('dw-vid');
+if (!vid) { vid = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)); localStorage.setItem('dw-vid', vid); }
 function evento(tipo) {
-  try { fetch(ENDPOINT + '/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo }), keepalive: true }); } catch (e) {}
+  if (localStorage.getItem('dw-eu') === '1') return;
+  try { fetch(ENDPOINT + '/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo, vid }), keepalive: true }); } catch (e) {}
 }
-evento('visita');
+// Visita conta uma vez por aparelho por dia
+const hojeLocal = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+if (localStorage.getItem('dw-visita-dia') !== hojeLocal) { localStorage.setItem('dw-visita-dia', hojeLocal); evento('visita'); }
 document.querySelectorAll('[data-apoio]').forEach(a => a.addEventListener('click', () => evento('apoio_clique')));
 
 // Movimento: parallax ao rolar, inclinação da dupla e bolhas seguindo o mouse
@@ -325,6 +340,60 @@ carregaAtivos();
 
 document.getElementById('fechar-apoio').onclick = () => document.getElementById('apoio-fixo').remove();
 document.getElementById('fechar-anuncio').onclick = () => document.getElementById('anuncio').remove();
+
+// Segundo quiz (entretenimento, sem QI oficial)
+const TIPOS_CABECA = {
+  detetive: { nome: 'Detetive', txt: 'Você repara no detalhe que ninguém viu. Desconfia de tudo, até do próprio café.' },
+  improvisador: { nome: 'Improvisador', txt: 'Plano? Você faz na hora, e quase sempre funciona. Quase.' },
+  planejador: { nome: 'Planejador', txt: 'Tem lista até para a lista. Calma demais para o caos da semana.' },
+  sonhador: { nome: 'Sonhador', txt: 'Sua cabeça está sempre um passo à frente, num lugar bem diferente.' }
+};
+const PERGUNTAS_CABECA = [
+  { q: 'Você chega num lugar novo. O que faz primeiro?', o: [['Repara em quem está em cada canto', 'detetive'], ['Pergunta onde é o banheiro e pronto', 'improvisador'], ['Procura a saída de emergência', 'planejador'], ['Fica olhando a vista e pensando em outra coisa', 'sonhador']] },
+  { q: 'Seu celular cai no chão e a tela trinca. E agora?', o: [['Investigo o que causou', 'detetive'], ['Dou risada e sigo a vida', 'improvisador'], ['Já tinha pensado em capinha', 'planejador'], ['Acho que ficou bonito, tipo arte', 'sonhador']] },
+  { q: 'Um amigo diz que vai chegar em uma hora. Você...', o: [['Acha que ele vai chegar em duas', 'detetive'], ['Abre o pacote de salgadinho', 'improvisador'], ['Já fez a lista do que ainda falta', 'planejador'], ['Escreve uma história nesse tempo', 'sonhador']] },
+  { q: 'Qual frase define você?', o: [['Eu sei quem fez isso', 'detetive'], ['Deixa que eu resolvo', 'improvisador'], ['Tá tudo no calendário', 'planejador'], ['E se der tudo errado de um jeito bonito?', 'sonhador']] }
+];
+function renderQuiz2() {
+  const corpo = document.getElementById('quiz2-corpo');
+  const salvo = localStorage.getItem('dw-quiz2');
+  if (salvo && TIPOS_CABECA[salvo]) return mostrarQuiz2(salvo, corpo);
+  const perguntas = embaralha(PERGUNTAS_CABECA).map(p => ({ q: p.q, o: embaralha(p.o) }));
+  let i = 0; const pontos = {};
+  evento('quiz2_inicio');
+  function mostra() {
+    const p = perguntas[i];
+    corpo.innerHTML = '<div class="barra"><div></div></div><p class="pergunta"></p><div class="opcoes"></div>';
+    corpo.querySelector('.barra div').style.width = (i / perguntas.length * 100) + '%';
+    corpo.querySelector('.pergunta').textContent = (i + 1) + '/' + perguntas.length + ' · ' + p.q;
+    const box = corpo.querySelector('.opcoes');
+    p.o.forEach(([txt, chave]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = txt;
+      b.onclick = () => {
+        pontos[chave] = (pontos[chave] || 0) + 1; i++;
+        if (i < perguntas.length) mostra();
+        else {
+          const maximo = Math.max(...Object.values(pontos));
+          const vencedor = embaralha(Object.entries(pontos).filter(e => e[1] === maximo).map(e => e[0]))[0];
+          localStorage.setItem('dw-quiz2', vencedor);
+          evento('quiz2_fim');
+          mostrarQuiz2(vencedor, corpo);
+        }
+      };
+      box.appendChild(b);
+    });
+  }
+  mostra();
+}
+function mostrarQuiz2(chave, corpo) {
+  const t = TIPOS_CABECA[chave];
+  corpo.innerHTML = '<div class="resultado"><p class="sub">Seu tipo de cabeça é</p><strong></strong><p class="txt"></p><div class="acoes"><button class="bt" type="button" data-refazer2>Refazer</button></div></div>';
+  corpo.querySelector('strong').textContent = t.nome;
+  corpo.querySelector('.txt').textContent = t.txt;
+  corpo.querySelector('[data-refazer2]').onclick = () => { localStorage.removeItem('dw-quiz2'); renderQuiz2(); };
+}
+renderQuiz2();
 </script>
 </body>
 </html>
